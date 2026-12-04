@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArgentStar — Game-Ready 3D Assets for Unity</title>
+  <meta name="description" content="ArgentStar crafts clean-topology, 2K PBR stylized and medieval 3D asset packs with LOD0-2 and 1-click setup for Unity URP and Built-in pipelines." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <style>
+    :root {
+      --bg: #080d17;
+      --bg-card: #0f1624;
+      --bg-elev: #151e30;
+      --border: rgba(148, 163, 184, 0.18);
+      --silver: #cbd5e1;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #111c33 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 13, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.08em; }
+    .brand img { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(203, 213, 225, 0.35); }
+    .nav-links { display: flex; gap: 26px; font-size: 0.95rem; color: var(--silver); }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 40px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent); font-size: 0.84rem; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      line-height: 1.14;
+      margin-bottom: 18px;
+    }
+    .hero p { color: var(--silver); font-size: 1.08rem; max-width: 640px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #080d17; }
+    .btn-outline { border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: var(--text); }
+    .hero-emblem {
+      display: flex; justify-content: center;
+    }
+    .hero-emblem img {
+      width: 280px; max-width: 100%; border-radius: 24px;
+      border: 1px solid rgba(203, 213, 225, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Standards */
+    .specs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin: 12px 0 64px;
+    }
+    .spec-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .spec-box h3 { font-size: 1rem; margin-bottom: 6px; color: #fff; }
+    .spec-box p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Packs Grid */
+    section { padding: 36px 0 64px; }
+    .section-title {
+      font-family: Georgia, serif; font-size: 2rem; margin-bottom: 8px;
+    }
+    .section-sub { color: var(--muted); margin-bottom: 28px; }
+    .packs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+    .pack-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .pack-card img { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block; }
+    .pack-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+    .pack-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; font-size: 0.82rem; font-weight: 700;
+    }
+    .tag-paid { color: var(--amber); background: rgba(245, 158, 11, 0.12); padding: 4px 10px; border-radius: 6px; }
+    .tag-free { color: var(--accent); background: rgba(56, 189, 248, 0.14); padding: 4px 10px; border-radius: 6px; }
+    .pack-body h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .pack-body p { color: var(--silver); font-size: 0.93rem; margin-bottom: 16px; flex: 1; }
+    .pack-stats {
+      font-size: 0.83rem; color: var(--muted);
+      padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .btn-sm {
+      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text);
+    }
+    .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Quickstart + Support */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px;
+    }
+    .panel h3 { font-family: Georgia, serif; font-size: 1.35rem; margin-bottom: 12px; }
+    .panel ol, .panel ul { padding-left: 20px; color: var(--silver); font-size: 0.94rem; }
+    .panel li { margin-bottom: 8px; }
+    code {
+      background: rgba(148, 163, 184, 0.14); padding: 2px 7px; border-radius: 5px;
+      font-size: 0.86em; color: #e2e8f0;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0;
+      text-align: center; color: var(--muted); font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin: 0 auto 24px; }
+      .cta-row { justify-content: center; }
+      .specs, .packs-grid, .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="assets/logo.png" alt="ArgentStar Emblem" />
+        <span>ARGENTSTAR</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#packs">Asset Packs</a>
+        <a href="#setup">1-Click Setup</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill">Unity 6 URP 17+ &amp; Built-in Standard</div>
+        <h1>Game-Ready 3D Worlds Crafted with Clean Topology</h1>
+        <p>
+          ArgentStar builds cohesive medieval, stylized, and modular prop packs for Unity developers.
+          Every prefab ships with Minimal-Island UVs, 2K PBR textures, automatic LOD0–LOD2,
+          and a 1-click setup tool for instant URP &amp; Standard pipeline readiness.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#packs">Explore Wave 1 Packs (68 Models)</a>
+          <a class="btn btn-outline" href="#support">Technical Support</a>
+        </div>
+      </div>
+      <div class="hero-emblem">
+        <img src="assets/logo.png" alt="ArgentStar Silver Crescent & Star Logo" />
+      </div>
+    </section>
+
+    <div class="specs">
+      <div class="spec-box">
+        <h3>Minimal-Island UVs</h3>
+        <p>Non-overlapping UV0 layouts with baked 2048px PBR maps and automatic Lightmap UV2.</p>
+      </div>
+      <div class="spec-box">
+        <h3>Automatic LOD0–2</h3>
+        <p>Embedded 3-level LODs with Unity LODGroup and convex MeshColliders ready out of the box.</p>
+      </div>
+      <div class="spec-box">
+        <h3>Clean Quad Topology</h3>
+        <p>Zero T-edges, zero inverted normals, zero N-Gons, and real-world metric scale (<code>1u = 1m</code>).</p>
+      </div>
+      <div class="spec-box">
+        <h3>1-Click Unity Setup</h3>
+        <p>Configure sRGB/Normal importers, URP or Built-in materials, and showcase scenes in one menu click.</p>
+      </div>
+    </div>
+
+    <section id="packs">
+      <h2 class="section-title">Wave 1 Unity Asset Store Catalog</h2>
+      <p class="section-sub">68 game-ready props &amp; 206 lossless 2K PBR textures engineered to work seamlessly together.</p>
+
+      <div class="packs-grid">
+        <article class="pack-card">
+          <img src="assets/sampler.jpg" alt="ArgentStar Stylized Medieval Free Sampler" />
+          <div class="pack-body">
+            <div class="pack-meta">
+              <span class="tag-free">FREE SAMPLER</span>
+              <span>3 Hero Props • 9 2K PNGs</span>
+            </div>
+            <h3>ArgentStar Stylized Medieval Free Sampler</h3>
+            <p>Stone Water Well, Golden Oak Treasure Chest, and Iron Minecart. Test our 2K PBR, LOD0–2, and 1-click Unity URP setup pipeline 100% free.</p>
+            <div class="pack-stats">
+              <span>5,300 → 2,338 Tris (LOD0–2)</span>
+              <a class="btn-sm" href="#support">Asset Store Link (Coming Soon)</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pack-card">
+          <img src="assets/blacksmith.jpg" alt="Stylized Blacksmith & Forge Workshop Pack" />
+          <div class="pack-body">
+            <div class="pack-meta">
+              <span class="tag-paid">WAVE 1 PAID PACK</span>
+              <span>16 Props • 48 2K PNGs</span>
+            </div>
+            <h3>Stylized Blacksmith &amp; Forge Workshop Pack</h3>
+            <p>Complete crafting smithy featuring Stone Forge Furnace, Anvil, Quenching Trough, Grindstone, Weapon Rack, Workbench, Vise, Bellows, Ingots, and Smithing Tools.</p>
+            <div class="pack-stats">
+              <span>22,291 → 9,208 Tris (LOD0–2)</span>
+              <a class="btn-sm" href="#support">Asset Store Link (Coming Soon)</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pack-card">
+          <img src="assets/storage.jpg" alt="Medieval Storage & Market Props Pack" />
+          <div class="pack-body">
+            <div class="pack-meta">
+              <span class="tag-paid">WAVE 1 PAID PACK</span>
+              <span>26 Props • 78 2K PNGs</span>
+            </div>
+            <h3>Medieval Storage &amp; Market Props Pack</h3>
+            <p>Merchant market stalls, shelves, cabinets, crates, barrels, burlap sacks, terracotta pottery, and woven baskets—re-baked from 4K maps onto clean Minimal-Island UVs.</p>
+            <div class="pack-stats">
+              <span>40,231 → 17,958 Tris (LOD0–2)</span>
+              <a class="btn-sm" href="#support">Asset Store Link (Coming Soon)</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pack-card">
+          <img src="assets/tavern.jpg" alt="Classic Medieval Tavern & Inn Props Pack" />
+          <div class="pack-body">
+            <div class="pack-meta">
+              <span class="tag-paid">WAVE 1 PAID PACK</span>
+              <span>23 Props • 71 2K PNGs (+Emission)</span>
+            </div>
+            <h3>Classic Medieval Tavern &amp; Inn Props Pack</h3>
+            <p>Harmonized bar counter, oak tables, chairs, stools, wrought-iron chandelier &amp; pillar candle with emissive flame maps, ale barrels, tableware, bottles, and feast food.</p>
+            <div class="pack-stats">
+              <span>34,787 → 15,542 Tris (LOD0–2)</span>
+              <a class="btn-sm" href="#support">Asset Store Link (Coming Soon)</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="setup" class="two-col">
+      <div class="panel">
+        <h3>1-Click Unity Setup Guide</h3>
+        <ol>
+          <li>Import any <strong>ArgentStar</strong> pack into your Unity URP or Built-in project under <code>Assets/ArgentStar/&lt;PackName&gt;/</code>.</li>
+          <li>Open Unity's top menu bar and click <code>Tools -&gt; ArgentStar -&gt; &lt;PackName&gt; -&gt; 1. Setup Pack</code>.</li>
+          <li>Texture importers (sRGB / NormalMap / Linear MetallicSmoothness), Lightmap UV2, Materials (including <code>_EmissionMap</code> where present), LOD0–2 Prefabs, Convex MeshColliders, and a scaled <code>Showcase_*.unity</code> scene are created automatically.</li>
+          <li>Need Built-in Standard materials instead of URP Lit? Click <code>3. Switch Materials to Built-in Standard</code> in the same menu.</li>
+        </ol>
+      </div>
+
+      <div class="panel" id="support">
+        <h3>Support &amp; Contact</h3>
+        <ul>
+          <li><strong>Email:</strong> <code>argentstar.studio@gmail.com</code> (replace with your live support email before hosting)</li>
+          <li><strong>Response Time:</strong> 24–48 hours (please include your Unity version, Render Pipeline, and Asset Store Invoice Number).</li>
+          <li><strong>Licensing:</strong> Covered under the official Unity Asset Store Standard EULA for commercial and non-commercial Unity games &amp; interactive media.</li>
+          <li><strong>Pipeline Guarantee:</strong> Tested with Unity 6 (<code>6000.x</code>) URP <code>17.x</code> and Built-in Standard.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; ArgentStar Studio &bull; Crafted for Unity URP &amp; Built-in Standard Pipelines
+    </div>
+  </footer>
+</body>
+</html>
