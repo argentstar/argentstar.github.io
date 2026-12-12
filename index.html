@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://argentstar.github.io/assets/og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ArgentStar Studio — Game-Ready Stylized 3D Assets for Unity" />
-  <meta name="twitter:description" content="Stylized 3D asset packs for Unity 6 URP & Built-in Standard — featuring the Stylized Blacksmith & Forge Workshop Pack." />
+  <meta name="twitter:description" content="Stylized 3D asset packs for Unity 6 URP & Built-in Standard — featuring interactive VFX + C# packs for Blacksmith Forge and Medieval Tavern." />
   <meta name="twitter:image" content="https://argentstar.github.io/assets/og-card.jpg" />
 
   <!-- Fonts -->
@@ -503,14 +503,14 @@
         </p>
         <div class="cta-row">
           <a class="btn btn-gold" href="#packs">Explore Wave 1 Catalog</a>
-          <a class="btn btn-outline" href="#trailer">Watch Blacksmith Trailer</a>
+          <a class="btn btn-outline" href="#trailer">Watch Interactive Trailers</a>
           <a class="btn btn-outline" href="https://www.youtube.com/@ArgentStarStudio" target="_blank" rel="noopener noreferrer">@ArgentStarStudio</a>
         </div>
         <div class="hero-metrics">
           <div class="metric"><strong>68 Props</strong><span>Cohesive Wave 1</span></div>
-          <div class="metric"><strong>210 PNGs</strong><span>Lossless 2K PBR + VFX</span></div>
-          <div class="metric"><strong>LOD0–2</strong><span>Auto LODGroup &amp; Colliders</span></div>
-          <div class="metric"><strong>1-Click</strong><span>URP &amp; Built-in Setup</span></div>
+          <div class="metric"><strong>214 PNGs</strong><span>Lossless 2K PBR + VFX</span></div>
+          <div class="metric"><strong>10 VFX Prefabs</strong><span>Zero-Dependency C#</span></div>
+          <div class="metric"><strong>LOD0–2</strong><span>1-Click URP &amp; Built-in</span></div>
         </div>
       </div>
 
@@ -556,16 +556,21 @@
         <div>
           <div class="section-kicker">Official Release Showcase</div>
           <h2 class="section-title">Trailer &amp; Interactive C# Runtime Systems</h2>
-          <p class="section-sub">Captured in Unity 6 URP. Drop interactive prefabs into any scene or control them from gameplay code using clean <code>ArgentStar.Blacksmith</code> APIs.</p>
+          <p class="section-sub">Captured in Unity 6 URP. Switch between <strong>Stylized Blacksmith</strong> and <strong>Classic Medieval Tavern</strong> to preview official trailers and clean <code>ArgentStar.Blacksmith</code> / <code>ArgentStar.Tavern</code> gameplay APIs.</p>
         </div>
-        <a class="btn-sm" href="https://youtu.be/o0GSivT6-dk" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a>
+        <a class="btn-sm" id="ytExternalLink" href="https://youtu.be/o0GSivT6-dk" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a>
+      </div>
+
+      <div class="api-tabs" role="tablist" aria-label="Select Interactive Showcase Pack" style="margin-bottom:18px;">
+        <button class="api-tab is-active" type="button" role="tab" aria-selected="true" data-showcase-pack="blacksmith">Stylized Blacksmith (5 C# VFX)</button>
+        <button class="api-tab" type="button" role="tab" aria-selected="false" data-showcase-pack="tavern">Classic Medieval Tavern (5 C# VFX)</button>
       </div>
 
       <div class="showcase-grid" id="interactive">
         <div class="card-panel">
           <div class="yt-frame-wrap" id="ytFrameWrap">
             <button class="yt-facade" id="ytFacadeBtn" type="button" aria-label="Load YouTube trailer player">
-              <img src="assets/trailer-poster.jpg" alt="Stylized Blacksmith Trailer Cover" />
+              <img id="ytPosterImg" src="assets/trailer-poster.jpg" alt="Stylized Blacksmith Trailer Cover" />
               <div class="play-overlay">
                 <div class="play-circle" aria-hidden="true">
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -576,20 +581,14 @@
           <div class="trailer-footer">
             <div style="font-size:0.86rem;color:var(--silver);">
               <strong style="color:#fff;">Chapters:</strong>
-              0:00 Forge &amp; Bellows &bull; 0:05 Grindstone &bull; 0:10 Vise &bull; 0:14 Trough &amp; Anvil
+              <span id="ytChapters">0:00 Forge &amp; Bellows &bull; 0:05 Grindstone &bull; 0:10 Vise &bull; 0:14 Trough &amp; Anvil</span>
             </div>
             <a class="yt-pill" href="https://www.youtube.com/@ArgentStarStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe @ArgentStarStudio</a>
           </div>
         </div>
 
         <div class="card-panel">
-          <div class="api-tabs" role="tablist" aria-label="Interactive Blacksmith C# API">
-            <button class="api-tab is-active" type="button" role="tab" aria-selected="true" data-api-key="forge">Forge Fire</button>
-            <button class="api-tab" type="button" role="tab" aria-selected="false" data-api-key="grindstone">Grindstone</button>
-            <button class="api-tab" type="button" role="tab" aria-selected="false" data-api-key="bellows">Bellows</button>
-            <button class="api-tab" type="button" role="tab" aria-selected="false" data-api-key="vise">Bench Vise</button>
-            <button class="api-tab" type="button" role="tab" aria-selected="false" data-api-key="trough">Quench Trough</button>
-          </div>
+          <div class="api-tabs" id="apiTabs" role="tablist" aria-label="Interactive C# VFX API"></div>
 
           <div class="api-preview">
             <div class="api-thumb">
@@ -612,7 +611,7 @@
         <div>
           <div class="section-kicker">Unity Asset Store Wave 1</div>
           <h2 class="section-title">Cohesive Stylized Medieval Catalog</h2>
-          <p class="section-sub">68 game-ready props and 210 lossless PNG textures engineered with matching texel density, scale (<code>1u = 1m</code>), and shading.</p>
+          <p class="section-sub">68 game-ready props and 214 lossless PNG textures engineered with matching texel density, scale (<code>1u = 1m</code>), and shading.</p>
         </div>
       </div>
 
@@ -663,7 +662,7 @@
               <span class="pack-tris">22,838 &rarr; 9,164 Tris (LOD0–2)</span>
               <div class="pack-btns">
                 <button class="btn-sm btn-sm-gold" type="button" data-open-gallery="blacksmith">Inspect Gallery (6)</button>
-                <a class="btn-sm" href="#trailer">Watch Trailer</a>
+                <a class="btn-sm" href="#trailer" data-watch-trailer="blacksmith">Watch Trailer</a>
               </div>
             </div>
           </div>
@@ -694,26 +693,27 @@
           </div>
         </article>
 
-        <!-- Pack 4: Tavern & Inn -->
-        <article class="pack-card">
+        <!-- Pack 4: Tavern & Inn (Featured Interactive Pack) -->
+        <article class="pack-card is-featured">
           <div class="pack-cover">
             <img src="assets/tavern.jpg" alt="Classic Medieval Tavern and Inn Props Pack" loading="lazy" />
           </div>
           <div class="pack-body">
             <div class="pack-badges-row">
-              <span class="badge badge-gold">Wave 1 Pack</span>
-              <span class="badge badge-soon">Coming Soon</span>
+              <span class="badge badge-gold">50% Launch Sale ($8.50)</span>
+              <span class="badge badge-review">Ready for Review</span>
             </div>
             <div class="pack-header">
               <h3>Classic Medieval Tavern &amp; Inn Props Pack</h3>
-              <span class="pack-price" style="color:var(--silver);">Coming Soon</span>
+              <span class="pack-price">$16.99 <small style="color:var(--muted);font-weight:500;">list</small></span>
             </div>
-            <div class="pack-meta-line">23 Props &bull; 71 2K PNGs (+Emission)</div>
-            <p class="pack-desc">Harmonized oak bar counter, dining tables, chairs, stools, wrought-iron chandelier &amp; candles with emissive glow maps, tap barrels, tankards, bottles, and feast props.</p>
+            <div class="pack-meta-line">23 Props &bull; 28 Prefabs &bull; 75 PNGs &bull; 5 C# Scripts</div>
+            <p class="pack-desc">Harmonized oak bar counter, feast tables, chairs, stools, swaying 6-candle wrought-iron chandelier, flickering pillar candles, pouring oak ale tap, ringing brass service bell, roaring 3-log hearth fire, tankards, wine bottles, signage, and feast food.</p>
             <div class="pack-footer">
-              <span class="pack-tris">34,787 &rarr; 15,542 Tris (LOD0–2)</span>
+              <span class="pack-tris">34,632 &rarr; 15,359 Tris (LOD0–2)</span>
               <div class="pack-btns">
-                <button class="btn-sm btn-sm-gold" type="button" data-open-gallery="tavern">Inspect Gallery (4)</button>
+                <button class="btn-sm btn-sm-gold" type="button" data-open-gallery="tavern">Inspect Gallery (5)</button>
+                <a class="btn-sm" href="#trailer" data-watch-trailer="tavern">Watch Trailer</a>
               </div>
             </div>
           </div>
@@ -756,7 +756,7 @@
             <li>Import an <strong>ArgentStar</strong> pack into Unity (<code>Assets/ArgentStar/&lt;PackName&gt;/</code>).</li>
             <li>Run <code>Tools &rarr; ArgentStar &rarr; &lt;PackName&gt; &rarr; 1. Setup Pack</code> from Unity's top menu bar.</li>
             <li>Texture importers (sRGB BaseColor, OpenGL Normal, Linear RGBA MetallicSmoothness), BlendShape flags, materials, static &amp; interactive VFX prefabs, and showcase scenes configure automatically.</li>
-            <li>For Blacksmith interactive workshops, drop prefabs from <code>Prefabs/Interactive/</code> or open <code>Scenes/Demo_Blacksmith_Forge.unity</code>. Need Built-in Standard instead of URP? Click <code>3. Switch Materials to Built-in Standard</code>.</li>
+            <li>For Blacksmith &amp; Tavern interactive packs, drop prefabs from <code>Prefabs/Interactive/</code> or open <code>Scenes/Demo_Blacksmith_Forge.unity</code> / <code>Scenes/Demo_Medieval_Tavern.unity</code>. Need Built-in Standard instead of URP? Click <code>3. Switch Materials to Built-in Standard</code>.</li>
           </ol>
         </div>
 
@@ -766,7 +766,7 @@
             <li><strong>Technical Support Email:</strong> <a href="mailto:argentstar.studio@proton.me" style="color:var(--gold-soft);text-decoration:underline;"><code>argentstar.studio@proton.me</code></a></li>
             <li><strong>YouTube Showcase Channel:</strong> <a href="https://www.youtube.com/@ArgentStarStudio" target="_blank" rel="noopener noreferrer" style="color:var(--gold-soft);text-decoration:underline;"><code>youtube.com/@ArgentStarStudio</code></a></li>
             <li><strong>Response SLA:</strong> Within 24–48 hours. Include your Unity version, Render Pipeline, and Asset Store Invoice Number for priority troubleshooting.</li>
-            <li><strong>Asset Store Status:</strong> <em>Stylized Blacksmith &amp; Forge Workshop Pack</em> and <em>Free Sampler</em> are currently in Unity curation review; direct store buttons will go live upon publication.</li>
+            <li><strong>Asset Store Status:</strong> <em>Stylized Blacksmith &amp; Forge Workshop Pack</em> and <em>Free Sampler</em> are in Unity curation review, and <em>Classic Medieval Tavern &amp; Inn Props Pack</em> is packaged and ready for Wave 1 submission; direct store buttons will go live upon publication.</li>
           </ul>
         </div>
       </div>
@@ -783,8 +783,8 @@
 
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>Do the Blacksmith interactive scripts &amp; VFX require URP or third-party assets?</summary>
-          <div class="faq-answer">No third-party packages are required. Every C# script in <code>namespace ArgentStar.Blacksmith</code> and every particle system runs cleanly on both <strong>Unity URP 17+</strong> and the <strong>Built-in Render Pipeline</strong> out of the box.</div>
+          <summary>Do the Blacksmith &amp; Tavern interactive scripts and VFX require URP or third-party assets?</summary>
+          <div class="faq-answer">No third-party packages are required. Every C# script in <code>namespace ArgentStar.Blacksmith</code> and <code>namespace ArgentStar.Tavern</code>, along with every stylized particle system, runs cleanly on both <strong>Unity URP 17+</strong> and the <strong>Built-in Render Pipeline</strong> out of the box.</div>
         </details>
         <details class="faq-item">
           <summary>What Unity versions are supported?</summary>
@@ -857,83 +857,148 @@
         });
       }
 
-      // Click-to-play YouTube facade
+      // Click-to-play YouTube facade & dual-pack showcase switcher
+      var SHOWCASE_PACKS = {
+        blacksmith: {
+          videoId: "o0GSivT6-dk",
+          videoTitle: "Stylized Blacksmith & Forge Workshop Pack Official Trailer",
+          poster: "assets/trailer-poster.jpg",
+          posterAlt: "Stylized Blacksmith Trailer Cover",
+          chapters: "0:00 Forge &amp; Bellows &bull; 0:05 Grindstone &bull; 0:10 Vise &bull; 0:14 Trough &amp; Anvil",
+          tabs: [
+            {
+              key: "forge",
+              label: "Forge Fire",
+              title: "BlacksmithForgeFire.cs",
+              desc: "Drives stylized flame cards, rising hot embers, chimney smoke, warm flickering point lighting, and crafting stoke boosts.",
+              thumb: "assets/gallery/blacksmith/02_forge_fire.jpg",
+              code: '<span class="c-kw">using</span> ArgentStar.Blacksmith;\n\n<span class="c-cm">// Triggered when smelting ore or fanning bellows</span>\n<span class="c-ty">BlacksmithForgeFire</span> forge = GetComponent&lt;<span class="c-ty">BlacksmithForgeFire</span>&gt;();\nforge.SetLit(<span class="c-kw">true</span>);\nforge.BoostFire(duration: 2.0f);\n<span class="c-kw">bool</span> active = forge.IsLit;\nforge.ToggleFire();'
+            },
+            {
+              key: "grindstone",
+              label: "Grindstone",
+              title: "BlacksmithGrindstone.cs",
+              desc: "Rotates the Stone wheel & coaxial Crank (3 independent LOD0–2 sub-parts) and spawns directional sparks scaled by RPM.",
+              thumb: "assets/gallery/blacksmith/03_grindstone_sparks.jpg",
+              code: '<span class="c-kw">using</span> ArgentStar.Blacksmith;\n\n<span class="c-cm">// Start sharpening cycle & inspect live RPM</span>\n<span class="c-ty">BlacksmithGrindstone</span> grind = GetComponent&lt;<span class="c-ty">BlacksmithGrindstone</span>&gt;();\ngrind.StartSpin();\ngrind.SetSparksEnabled(<span class="c-kw">true</span>);\n<span class="c-kw">float</span> rpm = grind.CurrentRpm;\ngrind.StopSpin();'
+            },
+            {
+              key: "bellows",
+              label: "Bellows",
+              title: "BlacksmithBellows.cs",
+              desc: "Animates the Basis + Squeeze BlendShape smoothly across LOD0–2 while anchoring the wooden nozzle firmly to the forge.",
+              thumb: "assets/gallery/blacksmith/01_vfx_diorama.jpg",
+              code: '<span class="c-kw">using</span> ArgentStar.Blacksmith;\n\n<span class="c-cm">// Pump manually on click or enable ambient auto-pump</span>\n<span class="c-ty">BlacksmithBellows</span> bellows = GetComponent&lt;<span class="c-ty">BlacksmithBellows</span>&gt;();\nbellows.PumpOnce();\nbellows.SetAutoPump(<span class="c-kw">true</span>);\nbellows.SetSqueezeNormalized(0.75f);\n<span class="c-kw">float</span> weight = bellows.CurrentSqueezeWeight;'
+            },
+            {
+              key: "vise",
+              label: "Bench Vise",
+              title: "BlacksmithBenchVise.cs",
+              desc: "Rotates the coaxial cast-iron screw Handle around the stationary Body using continuous or oscillating MotionMode.",
+              thumb: "assets/gallery/blacksmith/05_bench_vise.jpg",
+              code: '<span class="c-kw">using</span> ArgentStar.Blacksmith;\n\n<span class="c-cm">// Clamp or release forged blades from gameplay code</span>\n<span class="c-ty">BlacksmithBenchVise</span> vise = GetComponent&lt;<span class="c-ty">BlacksmithBenchVise</span>&gt;();\nvise.SetAnimating(<span class="c-kw">true</span>);\nvise.SetAngle(180.0f); <span class="c-cm">// Direct precision clamping angle</span>'
+            },
+            {
+              key: "trough",
+              label: "Quench Trough",
+              title: "BlacksmithQuenchTrough.cs",
+              desc: "Combines a translucent calm water plane with continuous warm shimmer and high-impact steam bursts on hot-blade plunges.",
+              thumb: "assets/gallery/blacksmith/04_quench_steam.jpg",
+              code: '<span class="c-kw">using</span> ArgentStar.Blacksmith;\n\n<span class="c-cm">// Trigger tempering steam burst when blade enters water</span>\n<span class="c-ty">BlacksmithQuenchTrough</span> trough = GetComponent&lt;<span class="c-ty">BlacksmithQuenchTrough</span>&gt;();\ntrough.SetSteamEnabled(<span class="c-kw">true</span>);\ntrough.TriggerQuenchBurst();'
+            }
+          ]
+        },
+        tavern: {
+          videoId: "Ym--oI8gOB8",
+          videoTitle: "Classic Medieval Tavern & Inn Props Pack Official Trailer",
+          poster: "assets/tavern-trailer-poster.jpg",
+          posterAlt: "Classic Medieval Tavern Trailer Cover",
+          chapters: "0:00 Tavern &amp; Chandelier &bull; 0:06 Hearth &amp; Candle &bull; 0:11 Service Bell &bull; 0:13 Ale Tap &bull; 0:18 Lineup",
+          tabs: [
+            {
+              key: "chandelier",
+              label: "Chandelier",
+              title: "TavernChandelier.cs",
+              desc: "Simulates gentle ceiling pendulum sway, damped impulse physics, 6 socketed candle flames, warm flicker lighting, and HDR emission modulation.",
+              thumb: "assets/gallery/tavern/01_hero.jpg",
+              code: '<span class="c-kw">using</span> ArgentStar.Tavern;\n\n<span class="c-cm">// Sway iron chandelier or nudge it on player collision</span>\n<span class="c-ty">TavernChandelier</span> ch = GetComponent&lt;<span class="c-ty">TavernChandelier</span>&gt;();\nch.SetSwayEnabled(<span class="c-kw">true</span>);\nch.ApplyImpulse(<span class="c-kw">new</span> Vector2(6f, 2f));\nch.SetLit(<span class="c-kw">true</span>);\nch.ToggleLights();'
+            },
+            {
+              key: "hearth",
+              label: "Hearth Fire",
+              title: "TavernHearthFire.cs",
+              desc: "Drives the 3-log stacked firewood hearth with roaring stylized flames, rising embers, chimney smoke plume, warm light flicker, and stoke boosts.",
+              thumb: "assets/gallery/tavern/02_feast_hearth.jpg",
+              code: '<span class="c-kw">using</span> ArgentStar.Tavern;\n\n<span class="c-cm">// Light hearth logs and trigger temporary stoke boost</span>\n<span class="c-ty">TavernHearthFire</span> hearth = GetComponent&lt;<span class="c-ty">TavernHearthFire</span>&gt;();\nhearth.SetLit(<span class="c-kw">true</span>);\nhearth.BoostFire(duration: 2.0f);\n<span class="c-kw">bool</span> active = hearth.IsLit;\nhearth.ToggleFire();'
+            },
+            {
+              key: "aletap",
+              label: "Ale Tap",
+              title: "TavernAleTap.cs",
+              desc: "Pours a stylized amber ale stream and creamy foam splash directly from the oak barrel spigot for tavern pouring interactions.",
+              thumb: "assets/gallery/tavern/03_bar_aletap.jpg",
+              code: '<span class="c-kw">using</span> ArgentStar.Tavern;\n\n<span class="c-cm">// Fill a tankard on demand or control continuous flow</span>\n<span class="c-ty">TavernAleTap</span> tap = GetComponent&lt;<span class="c-ty">TavernAleTap</span>&gt;();\ntap.StartPour();\ntap.PourOnce(duration: 2.5f);\n<span class="c-kw">bool</span> pouring = tap.IsPouring;\ntap.StopPour();'
+            },
+            {
+              key: "bell",
+              label: "Service Bell",
+              title: "TavernServiceBell.cs",
+              desc: "Plays a crisp elastic squash-and-tilt counter strike animation paired with a golden chime sparkle burst when summoning the innkeeper.",
+              thumb: "assets/gallery/tavern/03_bar_aletap.jpg",
+              code: '<span class="c-kw">using</span> ArgentStar.Tavern;\n\n<span class="c-cm">// Strike the counter bell cleanly from interaction triggers</span>\n<span class="c-ty">TavernServiceBell</span> bell = GetComponent&lt;<span class="c-ty">TavernServiceBell</span>&gt;();\nbell.SetAutoDemo(<span class="c-kw">false</span>);\nbell.Ring();'
+            },
+            {
+              key: "candle",
+              label: "Pillar Candle",
+              title: "TavernCandle.cs",
+              desc: "Controls wick-aligned flame VFX, warm flickering point light, HDR wick/wax emission pulse, and smoke-puff extinguish transitions.",
+              thumb: "assets/gallery/tavern/02_feast_hearth.jpg",
+              code: '<span class="c-kw">using</span> ArgentStar.Tavern;\n\n<span class="c-cm">// Light or snuff out table candles with smoke puff</span>\n<span class="c-ty">TavernCandle</span> candle = GetComponent&lt;<span class="c-ty">TavernCandle</span>&gt;();\ncandle.SetLit(<span class="c-kw">true</span>);\ncandle.Toggle();\ncandle.ExtinguishWithSmoke();'
+            }
+          ]
+        }
+      };
+
       var ytWrap = document.getElementById("ytFrameWrap");
-      var ytBtn = document.getElementById("ytFacadeBtn");
+      var ytExternalLink = document.getElementById("ytExternalLink");
+      var ytChapters = document.getElementById("ytChapters");
       var heroPlayBtn = document.getElementById("heroPlayBtn");
+      var showcaseBtns = document.querySelectorAll("[data-showcase-pack]");
+      var apiTabsEl = document.getElementById("apiTabs");
+      var apiThumb = document.getElementById("apiThumb");
+      var apiTitle = document.getElementById("apiTitle");
+      var apiDesc = document.getElementById("apiDesc");
+      var apiCode = document.getElementById("apiCode");
+      var curShowcaseKey = "blacksmith";
+
+      function buildFacadeHtml(pack) {
+        return '<button class="yt-facade" id="ytFacadeBtn" type="button" aria-label="Load YouTube trailer player">' +
+          '<img id="ytPosterImg" src="' + pack.poster + '" alt="' + pack.posterAlt + '" />' +
+          '<div class="play-overlay"><div class="play-circle" aria-hidden="true">' +
+          '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+          '</div></div></button>';
+      }
 
       function activateTrailer() {
-        if (!ytWrap || ytWrap.dataset.loaded === "1") return;
+        var pack = SHOWCASE_PACKS[curShowcaseKey];
+        if (!ytWrap || !pack || ytWrap.dataset.loaded === "1") return;
         ytWrap.dataset.loaded = "1";
         var iframe = document.createElement("iframe");
-        iframe.src = "https://www.youtube-nocookie.com/embed/o0GSivT6-dk?rel=0&autoplay=1";
-        iframe.title = "Stylized Blacksmith & Forge Workshop Pack Official Trailer";
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + pack.videoId + "?rel=0&autoplay=1";
+        iframe.title = pack.videoTitle;
         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
         iframe.allowFullscreen = true;
         ytWrap.innerHTML = "";
         ytWrap.appendChild(iframe);
       }
 
-      if (ytBtn) ytBtn.addEventListener("click", activateTrailer);
-      if (heroPlayBtn) {
-        heroPlayBtn.addEventListener("click", function () {
-          document.getElementById("trailer").scrollIntoView({ behavior: "smooth" });
-          activateTrailer();
-        });
-        heroPlayBtn.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            document.getElementById("trailer").scrollIntoView({ behavior: "smooth" });
-            activateTrailer();
-          }
-        });
-      }
-
-      // Interactive VFX C# API Switcher
-      var API_DATA = {
-        forge: {
-          title: "BlacksmithForgeFire.cs",
-          desc: "Drives stylized flame cards, rising hot embers, chimney smoke, warm flickering point lighting, and crafting stoke boosts.",
-          thumb: "assets/gallery/blacksmith/02_forge_fire.jpg",
-          code: '<span class="c-kw">using</span> ArgentStar.Blacksmith;\n\n<span class="c-cm">// Triggered when smelting ore or fanning bellows</span>\n<span class="c-ty">BlacksmithForgeFire</span> forge = GetComponent&lt;<span class="c-ty">BlacksmithForgeFire</span>&gt;();\nforge.SetLit(<span class="c-kw">true</span>);\nforge.BoostFire(duration: 2.0f);\n<span class="c-kw">bool</span> active = forge.IsLit;\nforge.ToggleFire();'
-        },
-        grindstone: {
-          title: "BlacksmithGrindstone.cs",
-          desc: "Rotates the Stone wheel & coaxial Crank (3 independent LOD0–2 sub-parts) and spawns directional sparks scaled by RPM.",
-          thumb: "assets/gallery/blacksmith/03_grindstone_sparks.jpg",
-          code: '<span class="c-kw">using</span> ArgentStar.Blacksmith;\n\n<span class="c-cm">// Start sharpening cycle & inspect live RPM</span>\n<span class="c-ty">BlacksmithGrindstone</span> grind = GetComponent&lt;<span class="c-ty">BlacksmithGrindstone</span>&gt;();\ngrind.StartSpin();\ngrind.SetSparksEnabled(<span class="c-kw">true</span>);\n<span class="c-kw">float</span> rpm = grind.CurrentRpm;\ngrind.StopSpin();'
-        },
-        bellows: {
-          title: "BlacksmithBellows.cs",
-          desc: "Animates the Basis + Squeeze BlendShape smoothly across LOD0–2 while anchoring the wooden nozzle firmly to the forge.",
-          thumb: "assets/gallery/blacksmith/01_vfx_diorama.jpg",
-          code: '<span class="c-kw">using</span> ArgentStar.Blacksmith;\n\n<span class="c-cm">// Pump manually on click or enable ambient auto-pump</span>\n<span class="c-ty">BlacksmithBellows</span> bellows = GetComponent&lt;<span class="c-ty">BlacksmithBellows</span>&gt;();\nbellows.PumpOnce();\nbellows.SetAutoPump(<span class="c-kw">true</span>);\nbellows.SetSqueezeNormalized(0.75f);\n<span class="c-kw">float</span> weight = bellows.CurrentSqueezeWeight;'
-        },
-        vise: {
-          title: "BlacksmithBenchVise.cs",
-          desc: "Rotates the coaxial cast-iron screw Handle around the stationary Body using continuous or oscillating MotionMode.",
-          thumb: "assets/gallery/blacksmith/05_bench_vise.jpg",
-          code: '<span class="c-kw">using</span> ArgentStar.Blacksmith;\n\n<span class="c-cm">// Clamp or release forged blades from gameplay code</span>\n<span class="c-ty">BlacksmithBenchVise</span> vise = GetComponent&lt;<span class="c-ty">BlacksmithBenchVise</span>&gt;();\nvise.SetAnimating(<span class="c-kw">true</span>);\nvise.SetAngle(180.0f); <span class="c-cm">// Direct precision clamping angle</span>'
-        },
-        trough: {
-          title: "BlacksmithQuenchTrough.cs",
-          desc: "Combines a translucent calm water plane with continuous warm shimmer and high-impact steam bursts on hot-blade plunges.",
-          thumb: "assets/gallery/blacksmith/04_quench_steam.jpg",
-          code: '<span class="c-kw">using</span> ArgentStar.Blacksmith;\n\n<span class="c-cm">// Trigger tempering steam burst when blade enters water</span>\n<span class="c-ty">BlacksmithQuenchTrough</span> trough = GetComponent&lt;<span class="c-ty">BlacksmithQuenchTrough</span>&gt;();\ntrough.SetSteamEnabled(<span class="c-kw">true</span>);\ntrough.TriggerQuenchBurst();'
-        }
-      };
-
-      var apiTabs = document.querySelectorAll("[data-api-key]");
-      var apiThumb = document.getElementById("apiThumb");
-      var apiTitle = document.getElementById("apiTitle");
-      var apiDesc = document.getElementById("apiDesc");
-      var apiCode = document.getElementById("apiCode");
-
-      function selectApiTab(key) {
-        var d = API_DATA[key];
+      function selectApiTab(tabKey) {
+        var pack = SHOWCASE_PACKS[curShowcaseKey];
+        if (!pack) return;
+        var d = pack.tabs.find(function (t) { return t.key === tabKey; }) || pack.tabs[0];
         if (!d) return;
-        apiTabs.forEach(function (btn) {
-          var active = btn.dataset.apiKey === key;
+        apiTabsEl.querySelectorAll("[data-api-key]").forEach(function (btn) {
+          var active = btn.dataset.apiKey === d.key;
           btn.classList.toggle("is-active", active);
           btn.setAttribute("aria-selected", String(active));
         });
@@ -944,10 +1009,73 @@
         apiCode.innerHTML = d.code;
       }
 
-      apiTabs.forEach(function (btn) {
-        btn.addEventListener("click", function () { selectApiTab(btn.dataset.apiKey); });
+      function selectShowcasePack(packKey) {
+        var pack = SHOWCASE_PACKS[packKey];
+        if (!pack) return;
+        curShowcaseKey = packKey;
+
+        showcaseBtns.forEach(function (btn) {
+          var active = btn.dataset.showcasePack === packKey;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+
+        if (ytWrap) {
+          ytWrap.dataset.loaded = "0";
+          ytWrap.innerHTML = buildFacadeHtml(pack);
+          var facadeBtn = document.getElementById("ytFacadeBtn");
+          if (facadeBtn) facadeBtn.addEventListener("click", activateTrailer);
+        }
+        if (ytExternalLink) ytExternalLink.href = "https://youtu.be/" + pack.videoId;
+        if (ytChapters) ytChapters.innerHTML = pack.chapters;
+
+        if (apiTabsEl) {
+          apiTabsEl.innerHTML = "";
+          pack.tabs.forEach(function (t, idx) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "api-tab" + (idx === 0 ? " is-active" : "");
+            b.setAttribute("role", "tab");
+            b.setAttribute("aria-selected", String(idx === 0));
+            b.dataset.apiKey = t.key;
+            b.textContent = t.label;
+            b.addEventListener("click", function () { selectApiTab(t.key); });
+            apiTabsEl.appendChild(b);
+          });
+        }
+        selectApiTab(pack.tabs[0].key);
+      }
+
+      showcaseBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () { selectShowcasePack(btn.dataset.showcasePack); });
       });
-      selectApiTab("forge");
+
+      document.querySelectorAll("[data-watch-trailer]").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          selectShowcasePack(btn.dataset.watchTrailer);
+          document.getElementById("trailer").scrollIntoView({ behavior: "smooth" });
+          activateTrailer();
+        });
+      });
+
+      if (heroPlayBtn) {
+        heroPlayBtn.addEventListener("click", function () {
+          selectShowcasePack("blacksmith");
+          document.getElementById("trailer").scrollIntoView({ behavior: "smooth" });
+          activateTrailer();
+        });
+        heroPlayBtn.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectShowcasePack("blacksmith");
+            document.getElementById("trailer").scrollIntoView({ behavior: "smooth" });
+            activateTrailer();
+          }
+        });
+      }
+
+      selectShowcasePack("blacksmith");
 
       // Pack Galleries Lightbox
       var GALLERIES = {
@@ -985,12 +1113,13 @@
         },
         tavern: {
           title: "Classic Medieval Tavern & Inn Props Pack",
-          specs: ["23 Tavern & Inn Props", "71 2K PBR PNGs (+Emission)", "34,787 → 15,542 Tris (LOD0–2)", "Emissive Candles & Chandelier", "Coming Soon"],
+          specs: ["23 Unique Props", "28 Prefabs (23 Static + 5 Interactive)", "75 PNGs (2K PBR + Emission + VFX)", "5 C# Runtime Scripts", "34,632 → 15,359 Tris (LOD0–2)", "Built-in & URP 17+"],
           items: [
-            { src: "assets/gallery/tavern/01_hero.jpg", cap: "Tavern Furniture, Counter, Chandelier & Feast Props" },
-            { src: "assets/gallery/tavern/02_overview.jpg", cap: "Full 23-Asset Tavern Lineup Overview" },
-            { src: "assets/gallery/tavern/03_closeup.jpg", cap: "Oak Furniture & Emissive Lighting Surface Detail" },
-            { src: "assets/gallery/tavern/04_wireframe.jpg", cap: "Optimized Wireframe & Multi-Level LOD Check" }
+            { src: "assets/gallery/tavern/01_hero.jpg", cap: "Complete Cozy Medieval Tavern — Live Chandelier, Hearth Fire, Bar & Feast" },
+            { src: "assets/gallery/tavern/02_feast_hearth.jpg", cap: "Feast Table & Hearth Fire — 6-Candle Chandelier, Pillar Candle & 3-Log Hearth" },
+            { src: "assets/gallery/tavern/03_bar_aletap.jpg", cap: "Oak Bar Counter — Animated Ale Tap Pour VFX & Elastic Brass Service Bell" },
+            { src: "assets/gallery/tavern/04_overview.jpg", cap: "Full 23-Asset Tavern Studio Lineup (Unity 6 URP, 1u = 1m)" },
+            { src: "assets/gallery/tavern/05_wireframe.jpg", cap: "Clean Quad Topology & LOD0–LOD2 Mesh Reduction Breakdown" }
           ]
         }
       };
