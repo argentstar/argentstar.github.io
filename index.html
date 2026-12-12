@@ -317,10 +317,10 @@
     .pack-cover { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #0a0f1d; }
     .pack-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
     .pack-card:hover .pack-cover img { transform: scale(1.03); }
-    .pack-cover-badges {
-      position: absolute; top: 12px; left: 12px; right: 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    .pack-badges-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
     }
+    .mobile-only { display: none; }
     .pack-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
     .pack-header {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px;
@@ -445,6 +445,8 @@
       .specs-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
+      .nav-actions .yt-pill { display: none; }
+      .mobile-only { display: inline-flex; }
       .nav-links {
         display: none; position: absolute; top: 74px; left: 0; right: 0;
         flex-direction: column; align-items: flex-start; gap: 14px;
@@ -474,6 +476,7 @@
         <a href="#setup">1-Click Setup</a>
         <a href="#faq">FAQ</a>
         <a href="#support">Support</a>
+        <a class="mobile-only" href="https://www.youtube.com/@ArgentStarStudio" target="_blank" rel="noopener noreferrer" style="color:#fecaca;font-weight:700;">YouTube (@ArgentStarStudio)</a>
       </nav>
 
       <div class="nav-actions">
@@ -618,12 +621,12 @@
         <article class="pack-card">
           <div class="pack-cover">
             <img src="assets/sampler.jpg" alt="ArgentStar Stylized Medieval Free Sampler" loading="lazy" />
-            <div class="pack-cover-badges">
+          </div>
+          <div class="pack-body">
+            <div class="pack-badges-row">
               <span class="badge badge-free">Free Sampler</span>
               <span class="badge badge-review">In Unity Review</span>
             </div>
-          </div>
-          <div class="pack-body">
             <div class="pack-header">
               <h3>ArgentStar Stylized Medieval Free Sampler</h3>
               <span class="pack-price" style="color:#7dd3fc;">FREE</span>
@@ -644,12 +647,12 @@
         <article class="pack-card is-featured">
           <div class="pack-cover">
             <img src="assets/blacksmith.jpg" alt="Stylized Blacksmith and Forge Workshop Pack" loading="lazy" />
-            <div class="pack-cover-badges">
+          </div>
+          <div class="pack-body">
+            <div class="pack-badges-row">
               <span class="badge badge-gold">50% Launch Sale ($7.50)</span>
               <span class="badge badge-review">In Unity Review</span>
             </div>
-          </div>
-          <div class="pack-body">
             <div class="pack-header">
               <h3>Stylized Blacksmith &amp; Forge Workshop Pack</h3>
               <span class="pack-price">$15.00 <small style="color:var(--muted);font-weight:500;">list</small></span>
@@ -670,12 +673,12 @@
         <article class="pack-card">
           <div class="pack-cover">
             <img src="assets/storage.jpg" alt="Medieval Storage and Market Props Pack" loading="lazy" />
-            <div class="pack-cover-badges">
+          </div>
+          <div class="pack-body">
+            <div class="pack-badges-row">
               <span class="badge badge-gold">Wave 1 Pack</span>
               <span class="badge badge-soon">Coming Soon</span>
             </div>
-          </div>
-          <div class="pack-body">
             <div class="pack-header">
               <h3>Medieval Storage &amp; Market Props Pack</h3>
               <span class="pack-price" style="color:var(--silver);">Coming Soon</span>
@@ -695,12 +698,12 @@
         <article class="pack-card">
           <div class="pack-cover">
             <img src="assets/tavern.jpg" alt="Classic Medieval Tavern and Inn Props Pack" loading="lazy" />
-            <div class="pack-cover-badges">
+          </div>
+          <div class="pack-body">
+            <div class="pack-badges-row">
               <span class="badge badge-gold">Wave 1 Pack</span>
               <span class="badge badge-soon">Coming Soon</span>
             </div>
-          </div>
-          <div class="pack-body">
             <div class="pack-header">
               <h3>Classic Medieval Tavern &amp; Inn Props Pack</h3>
               <span class="pack-price" style="color:var(--silver);">Coming Soon</span>
@@ -1037,6 +1040,10 @@
 
       function openGallery(packKey) {
         if (!GALLERIES[packKey]) return;
+        GALLERIES[packKey].items.forEach(function (it) {
+          var pre = new Image();
+          pre.src = it.src;
+        });
         curPack = packKey;
         curIndex = 0;
         renderModal();
